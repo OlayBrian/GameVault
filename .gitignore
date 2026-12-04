@@ -16,3 +16,8 @@ build/
 
 # Built app products
 Products/
+
+# Xcode user settings
+xcuserdata/
+*.xcuserstate
+.DS_Store
