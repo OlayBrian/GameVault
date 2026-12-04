@@ -1,22 +1,21 @@
-Original App Design Project 
+
+Original App Design Project
 ===
 
 # GameVault
+
 ## Table of Contents
 
-1. [Overview](#Overview)
-2. [Product Spec](#Product-Spec)
-3. [Wireframes](#Wireframes)
-4. [Schema](#Schema)
+1. [Overview](#overview)
+2. [Product Spec](#product-spec)
+3. [Wireframes](#wireframes)
+4. [Schema](#schema)
 
 ## Overview
 
 ### Description
 
 GameVault is a mobile application designed to help gamers discover, organize, and track video games across multiple platforms. Users can explore new and popular games, search for specific titles, and view detailed information about each game. The app allows users to create a personal gaming library, categorize games based on their progress, and rate and review their gaming experiences. GameVault also helps users decide what to play next by randomly selecting a game from their backlog. The goal is to provide gamers with a centralized and user-friendly platform to manage their gaming collections and discover new games.
-
-### App Evaluation
-
 
 ### App Evaluation
 
@@ -29,12 +28,6 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 - **Habit:** Users can regularly return to the app to discover new games, update their gaming progress, add games to their library, and decide what to play next.
 
 - **Scope:** The application has a realistic development scope. The initial version will focus on game discovery, search functionality, library management, and game ratings. Additional features, such as gaming statistics and personalized recommendations, can be implemented if time permits.
-
-
-## Product Spec
-
-### 1. User Stories (Required and Optional)
-
 
 ## Product Spec
 
@@ -59,7 +52,6 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 - [ ] User can receive personalized game recommendations.
 - [ ] User can view upcoming game releases.
 
-
 ### 2. Screen Archetypes
 
 - Discover Screen
@@ -79,7 +71,6 @@ GameVault is a mobile application designed to help gamers discover, organize, an
   - User can view their personal gaming library.
   - User can browse games categorized by their playing status.
   - User can select a saved game to view or update its information.
-
 
 ### 3. Navigation
 
@@ -103,12 +94,15 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 - My Vault Screen
   - Game Details Screen
 
-
-
-
 ## Wireframes
 
+### Low-Fidelity Wireframes
+
+![Low-Fidelity Wireframes](Wireframes/LowFidelityWireframes.png)
+
 ### Navigation Flow
+
+![Navigation Flow](https://hackmd.io/_uploads/Skxc4tkgme.png)
 
 ### [BONUS] Digital Wireframes & Mockups
 
@@ -136,7 +130,7 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 
 [Interactive Prototype](GameVaultPrototype.html)
 
-
+## Schema
 
 ### Models
 
