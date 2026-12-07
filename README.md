@@ -10,7 +10,8 @@ Original App Design Project
 2. [Product Spec](#product-spec)
 3. [Wireframes](#wireframes)
 4. [Schema](#schema)
-
+5. [Sprint Planning](#sprint-planning)
+6. [Video Walkthroughs](#video-walkthroughs)
 ## Overview
 
 ### Description
@@ -35,7 +36,7 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 
 **Required Features**
 
-- [ ] User can browse and discover video games.
+- [x] User can browse and discover video games.
 - [ ] User can search for video games by title.
 - [ ] User can view detailed game information, including descriptions, genres, release dates, ratings, and supported platforms.
 - [ ] User can add and remove games from their personal gaming library.
@@ -217,4 +218,47 @@ Base URL: https://api.rawg.io/api
 - URLSession for network requests
 - Codable for JSON decoding
 - SwiftData for persistent local storage
+
+## Sprint Planning
+
+### GitHub Project Board
+
+
+
+### Sprint 1 - Core Development
+
+- [x] Set up SwiftUI project structure
+- [x] Implement tab navigation
+- [x] Create game data models
+- [x] Integrate RAWG API
+- [x] Develop Discover screen
+- [x] Create reusable game cards
+- [x] Implement sensitive thumbnail filtering
+- [x] Create app icon
+
+### Sprint 2 - Required Features
+
+- [ ] Develop Search screen
+- [ ] Develop Game Details screen
+- [ ] Implement SwiftData persistence
+- [ ] Implement personal gaming library
+- [ ] Implement game status management
+
+### Sprint 3 - Final Development
+
+- [ ] Implement optional features
+- [ ] Improve UI and styling
+- [ ] Perform application testing
+- [ ] Fix bugs
+- [ ] Finalize documentation
+
+## Video Walkthroughs
+
+### Sprint 1
+
+Implemented the initial application structure, tab navigation, 
+RAWG API integration, and Discover screen. Users can browse 
+featured, popular, and recently released video games.
+
+<img src="Sprint1Walkthrough.gif" width="300">
 
