@@ -181,7 +181,10 @@ struct DiscoverView: View {
             } else {
                 LazyVGrid(columns: columns, spacing: 12) {
                     ForEach(games) { game in
-                        GameCard(game: game)
+                        GameCard(
+                            game: game,
+                            hideSensitiveImages: title == "Popular Recently Released Games"
+                        )
                     }
                 }
             }

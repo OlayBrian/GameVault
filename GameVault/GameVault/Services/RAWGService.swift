@@ -90,7 +90,7 @@ struct RAWGService {
         let dateRange = "\(formatter.string(from: startDate)),\(formatter.string(from: today))"
 
         return try await fetchGames(
-            ordering: "-released",
+            ordering: "-added",
             dates: dateRange
         )
     }

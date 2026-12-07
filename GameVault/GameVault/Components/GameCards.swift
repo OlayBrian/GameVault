@@ -4,29 +4,46 @@
 //
 //  Created by Brian Ribeiro on 12/7/26.
 //
-
 import SwiftUI
 
 struct GameCard: View {
     let game: Game
+    var hideSensitiveImages: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
 
             GeometryReader { geometry in
-                AsyncImage(
-                    url: URL(string: game.backgroundImage ?? "")
-                ) { image in
-                    image
-                        .resizable()
-                        .scaledToFill()
-                } placeholder: {
-                    ZStack {
-                        Color.gray.opacity(0.2)
+                Group {
+                    if hideSensitiveImages && game.hasSensitiveContent {
+                        ZStack {
+                            Color.gray.opacity(0.15)
 
-                        Image(systemName: "gamecontroller")
-                            .font(.largeTitle)
+                            VStack(spacing: 8) {
+                                Image(systemName: "eye.slash.fill")
+                                    .font(.title2)
+
+                                Text("Sensitive Content")
+                                    .font(.caption)
+                            }
                             .foregroundStyle(.secondary)
+                        }
+                    } else {
+                        AsyncImage(
+                            url: URL(string: game.backgroundImage ?? "")
+                        ) { image in
+                            image
+                                .resizable()
+                                .scaledToFill()
+                        } placeholder: {
+                            ZStack {
+                                Color.gray.opacity(0.2)
+
+                                Image(systemName: "gamecontroller")
+                                    .font(.largeTitle)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
                     }
                 }
                 .frame(
