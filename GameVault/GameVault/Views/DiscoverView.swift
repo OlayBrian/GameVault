@@ -10,13 +10,19 @@ import SwiftUI
 struct DiscoverView: View {
     @StateObject private var viewModel = DiscoverViewModel()
 
+    private let columns = [
+        GridItem(.flexible(), spacing: 12),
+        GridItem(.flexible(), spacing: 12)
+    ]
+
     var body: some View {
         NavigationStack {
             Group {
-                if viewModel.isLoading {
+                if viewModel.isLoading && viewModel.games.isEmpty {
                     ProgressView("Loading games...")
 
-                } else if let error = viewModel.errorMessage {
+                } else if let error = viewModel.errorMessage,
+                          viewModel.games.isEmpty {
                     VStack(spacing: 16) {
                         Image(systemName: "exclamationmark.triangle")
                             .font(.largeTitle)
@@ -32,30 +38,152 @@ struct DiscoverView: View {
                     }
                     .padding()
 
-                } else if viewModel.games.isEmpty {
-                    ContentUnavailableView(
-                        "No Games Found",
-                        systemImage: "gamecontroller"
-                    )
-
                 } else {
-                    List(viewModel.games) { game in
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text(game.name)
-                                .font(.headline)
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 24) {
 
-                            Text("Rating: \(game.rating, specifier: "%.1f")")
-                                .foregroundStyle(.secondary)
+                            header
+
+                            if let game = viewModel.featuredGame {
+                                featuredGame(game)
+                            }
+
+                            gameSection(
+                                title: "Popular Games",
+                                games: Array(
+                                    viewModel.games.dropFirst()
+                                )
+                            )
+
+                            gameSection(
+                                title: "Recently Released",
+                                games: viewModel.recentGames
+                            )
+
+                            if let error = viewModel.errorMessage {
+                                Text(error)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+
+                                Button("Try Again") {
+                                    Task {
+                                        await viewModel.fetchGames()
+                                    }
+                                }
+                            }
+
+                            Link(
+                                "Game data provided by RAWG",
+                                destination: URL(string: "https://rawg.io")!
+                            )
+                            .font(.caption)
+                            .frame(maxWidth: .infinity)
                         }
+                        .padding()
                     }
                     .refreshable {
                         await viewModel.fetchGames()
                     }
                 }
             }
-            .navigationTitle("Discover")
+            .navigationTitle("GameVault")
+            .navigationBarTitleDisplayMode(.inline)
+            .background(
+                Color(red: 0.06, green: 0.08, blue: 0.12)
+            )
             .task {
-                await viewModel.fetchGames()
+                if viewModel.games.isEmpty {
+                    await viewModel.fetchGames()
+                }
+            }
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("YOUR GAMING COMPANION")
+                .font(.caption)
+                .fontWeight(.semibold)
+                .tracking(2)
+                .foregroundStyle(.purple)
+
+            Text("Discover")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+
+            Text("Find your next favorite game.")
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private func featuredGame(_ game: Game) -> some View {
+        ZStack(alignment: .bottomLeading) {
+            GeometryReader { geometry in
+                AsyncImage(
+                    url: URL(string: game.backgroundImage ?? "")
+                ) { image in
+                    image
+                        .resizable()
+                        .scaledToFill()
+                } placeholder: {
+                    Color.gray.opacity(0.2)
+                }
+                .frame(
+                    width: geometry.size.width,
+                    height: geometry.size.height
+                )
+                .clipped()
+            }
+
+            LinearGradient(
+                colors: [.clear, .black.opacity(0.9)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("FEATURED GAME")
+                    .font(.caption2)
+                    .fontWeight(.bold)
+                    .padding(6)
+                    .background(.purple)
+                    .clipShape(RoundedRectangle(cornerRadius: 5))
+
+                Text(game.name)
+                    .font(.title2)
+                    .fontWeight(.bold)
+
+                Label(
+                    String(format: "%.1f / 5", game.rating),
+                    systemImage: "star.fill"
+                )
+                .font(.subheadline)
+                .foregroundStyle(.yellow)
+            }
+            .padding()
+        }
+        .frame(height: 210)
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+    }
+
+    private func gameSection(
+        title: String,
+        games: [Game]
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title)
+                .font(.title2)
+                .fontWeight(.bold)
+
+            if games.isEmpty {
+                Text("No games available.")
+                    .foregroundStyle(.secondary)
+            } else {
+                LazyVGrid(columns: columns, spacing: 12) {
+                    ForEach(games) { game in
+                        GameCard(game: game)
+                    }
+                }
             }
         }
     }

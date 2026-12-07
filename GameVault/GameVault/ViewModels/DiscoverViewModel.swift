@@ -11,10 +11,15 @@ import Combine
 @MainActor
 class DiscoverViewModel: ObservableObject {
     @Published var games: [Game] = []
+    @Published var recentGames: [Game] = []
     @Published var isLoading = false
     @Published var errorMessage: String?
 
     private let service = RAWGService()
+
+    var featuredGame: Game? {
+        games.first
+    }
 
     func fetchGames() async {
         guard !isLoading else { return }
@@ -28,6 +33,7 @@ class DiscoverViewModel: ObservableObject {
 
         do {
             games = try await service.fetchGames()
+            recentGames = try await service.fetchRecentlyReleasedGames()
         } catch {
             errorMessage = error.localizedDescription
         }

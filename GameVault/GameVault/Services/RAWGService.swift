@@ -26,7 +26,11 @@ enum RAWGError: LocalizedError {
 
 struct RAWGService {
 
-    func fetchGames(ordering: String = "-added") async throws -> [Game] {
+    func fetchGames(
+        ordering: String = "-added",
+        dates: String? = nil
+    ) async throws -> [Game] {
+        
 
         guard let apiKey = APIConfig.apiKey,
               !apiKey.isEmpty else {
@@ -42,6 +46,12 @@ struct RAWGService {
             URLQueryItem(name: "ordering", value: ordering),
             URLQueryItem(name: "page_size", value: "20")
         ]
+        
+        if let dates = dates {
+            components?.queryItems?.append(
+                URLQueryItem(name: "dates", value: dates)
+            )
+        }
 
         guard let url = components?.url else {
             throw RAWGError.invalidURL
@@ -63,5 +73,25 @@ struct RAWGService {
         )
 
         return gameResponse.results
+    }
+    func fetchRecentlyReleasedGames() async throws -> [Game] {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+
+        let today = Date()
+
+        let startDate = Calendar.current.date(
+            byAdding: .day,
+            value: -90,
+            to: today
+        ) ?? today
+
+        let dateRange = "\(formatter.string(from: startDate)),\(formatter.string(from: today))"
+
+        return try await fetchGames(
+            ordering: "-released",
+            dates: dateRange
+        )
     }
 }
