@@ -8,17 +8,17 @@
 
 /* Begin PBXBuildFile section */
 		BD63E06D30C2189A0073CD94 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = BD63E06C30C2189A0073CD94 /* README.md */; };
-		BD63E07330C218CB0073CD94 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = BD63E07230C218C60073CD94 /* .gitignore */; };
 		BD63E07530C218CF0073CD94 /* .env in Resources */ = {isa = PBXBuildFile; fileRef = BD63E07430C218CD0073CD94 /* .env */; };
-		BD63E07730C21A520073CD94 /* Brainstorming.md in Resources */ = {isa = PBXBuildFile; fileRef = BD63E07630C21A4B0073CD94 /* Brainstorming.md */; };
+		BD7E756A30C76266005A4BA1 /* brainstorming.md in Resources */ = {isa = PBXBuildFile; fileRef = BD7E756930C76266005A4BA1 /* brainstorming.md */; };
+		BD7E756C30C762A3005A4BA1 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = BD7E756B30C762A3005A4BA1 /* .gitignore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		BD63E05E30C218840073CD94 /* GameVault.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GameVault.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BD63E06C30C2189A0073CD94 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = SOURCE_ROOT; };
-		BD63E07230C218C60073CD94 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		BD63E07430C218CD0073CD94 /* .env */ = {isa = PBXFileReference; lastKnownFileType = text; path = .env; sourceTree = "<group>"; };
-		BD63E07630C21A4B0073CD94 /* Brainstorming.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Brainstorming.md; sourceTree = "<group>"; };
+		BD7E756930C76266005A4BA1 /* brainstorming.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = brainstorming.md; path = ../brainstorming.md; sourceTree = SOURCE_ROOT; };
+		BD7E756B30C762A3005A4BA1 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; name = .gitignore; path = ../.gitignore; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -41,11 +41,11 @@
 		BD63E05530C218840073CD94 = {
 			isa = PBXGroup;
 			children = (
-				BD63E07630C21A4B0073CD94 /* Brainstorming.md */,
 				BD63E07430C218CD0073CD94 /* .env */,
-				BD63E07230C218C60073CD94 /* .gitignore */,
 				BD63E06030C218840073CD94 /* GameVault */,
 				BD63E06C30C2189A0073CD94 /* README.md */,
+				BD7E756930C76266005A4BA1 /* brainstorming.md */,
+				BD7E756B30C762A3005A4BA1 /* .gitignore */,
 				BD63E05F30C218840073CD94 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -118,8 +118,8 @@
 			isa = PBXResourcesBuildPhase;
 			files = (
 				BD63E06D30C2189A0073CD94 /* README.md in Resources */,
-				BD63E07330C218CB0073CD94 /* .gitignore in Resources */,
-				BD63E07730C21A520073CD94 /* Brainstorming.md in Resources */,
+				BD7E756C30C762A3005A4BA1 /* .gitignore in Resources */,
+				BD7E756A30C76266005A4BA1 /* brainstorming.md in Resources */,
 				BD63E07530C218CF0073CD94 /* .env in Resources */,
 			);
 		};

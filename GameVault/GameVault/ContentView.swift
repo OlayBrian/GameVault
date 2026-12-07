@@ -9,13 +9,24 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            DiscoverView()
+                .tabItem {
+                    Label("Discover", systemImage: "safari")
+                }
+
+            SearchView()
+                .tabItem {
+                    Label("Search", systemImage: "magnifyingglass")
+                }
+
+            MyVaultView()
+                .tabItem {
+                    Label("My Vault", systemImage: "gamecontroller")
+                }
         }
-        .padding()
+        .tint(.purple)
+        .preferredColorScheme(.dark)
     }
 }
 
