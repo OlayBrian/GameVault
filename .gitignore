@@ -21,3 +21,6 @@ Products/
 xcuserdata/
 *.xcuserstate
 .DS_Store
+
+# API credentials
+Secrets.plist
