@@ -27,8 +27,9 @@ enum RAWGError: LocalizedError {
 struct RAWGService {
 
     func fetchGames(
-        ordering: String = "-added",
-        dates: String? = nil
+        ordering: String? = "-added",
+        dates: String? = nil,
+        search: String? = nil
     ) async throws -> [Game] {
         
 
@@ -43,9 +44,20 @@ struct RAWGService {
 
         components?.queryItems = [
             URLQueryItem(name: "key", value: apiKey),
-            URLQueryItem(name: "ordering", value: ordering),
             URLQueryItem(name: "page_size", value: "20")
         ]
+
+        if let ordering = ordering {
+            components?.queryItems?.append(
+                URLQueryItem(name: "ordering", value: ordering)
+            )
+        }
+
+        if let search = search {
+            components?.queryItems?.append(
+                URLQueryItem(name: "search", value: search)
+            )
+        }
         
         if let dates = dates {
             components?.queryItems?.append(
@@ -92,6 +104,12 @@ struct RAWGService {
         return try await fetchGames(
             ordering: "-added",
             dates: dateRange
+        )
+    }
+    func searchGames(query: String) async throws -> [Game] {
+        return try await fetchGames(
+            ordering: nil,
+            search: query
         )
     }
 }
