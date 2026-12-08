@@ -15,6 +15,25 @@ struct GameDetailsView: View {
     private var displayedGame: Game {
         viewModel.game ?? game
     }
+    
+    private var formattedDescription: String {
+        guard let description = displayedGame.descriptionRaw,
+              !description.isEmpty else {
+            return "No description available."
+        }
+
+        return description
+            .replacingOccurrences(
+                of: "\r\n",
+                with: "\n"
+            )
+            .replacingOccurrences(
+                of: "\\n[\\t ]*\\n|\\n",
+                with: "\n\n",
+                options: .regularExpression
+            )
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 
     var body: some View {
         ScrollView {
@@ -33,12 +52,21 @@ struct GameDetailsView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                if viewModel.isLoading {
-                    ProgressView("Loading game details...")
-                        .frame(maxWidth: .infinity)
-                }
+                Divider()
 
-                if let error = viewModel.errorMessage {
+                Text("About the Game")
+                    .font(.title2)
+                    .fontWeight(.bold)
+
+                if viewModel.isLoading ||
+                    (viewModel.game == nil && viewModel.errorMessage == nil) {
+
+                    ProgressView("Loading description...")
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 20)
+
+                } else if let error = viewModel.errorMessage {
+
                     Text(error)
                         .foregroundStyle(.secondary)
 
@@ -47,24 +75,17 @@ struct GameDetailsView: View {
                             await viewModel.fetchDetails(id: game.id)
                         }
                     }
-                }
 
-                Divider()
+                } else {
 
-                Text("About the Game")
-                    .font(.title2)
-                    .fontWeight(.bold)
+                    Text(formattedDescription)
+                        .foregroundStyle(.secondary)
+                        .lineSpacing(5)
 
-                Text(
-                    displayedGame.descriptionRaw ??
-                    "No description available."
-                )
-                .foregroundStyle(.secondary)
-                .lineSpacing(5)
-                
-                if let description = displayedGame.descriptionRaw,
-                   !description.isEmpty {
-                    GameSummaryView(game: displayedGame)
+                    if let description = displayedGame.descriptionRaw,
+                       !description.isEmpty {
+                        GameSummaryView(game: displayedGame)
+                    }
                 }
 
                 Divider()
