@@ -45,7 +45,12 @@ struct DiscoverView: View {
                             header
 
                             if let game = viewModel.featuredGame {
-                                featuredGame(game)
+                                NavigationLink {
+                                    GameDetailsView(game: game)
+                                } label: {
+                                    featuredGame(game)
+                                }
+                                .buttonStyle(.plain)
                             }
 
                             gameSection(
@@ -181,10 +186,15 @@ struct DiscoverView: View {
             } else {
                 LazyVGrid(columns: columns, spacing: 12) {
                     ForEach(games) { game in
-                        GameCard(
-                            game: game,
-                            hideSensitiveImages: title == "Popular Recently Released Games"
-                        )
+                        NavigationLink {
+                            GameDetailsView(game: game)
+                        } label: {
+                            GameCard(
+                                game: game,
+                                hideSensitiveImages: title == "Recently Released"
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
             }

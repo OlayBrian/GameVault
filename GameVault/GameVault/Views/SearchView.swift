@@ -61,7 +61,12 @@ struct SearchView: View {
                                 spacing: 12
                             ) {
                                 ForEach(viewModel.games) { game in
-                                    GameCard(game: game)
+                                    NavigationLink {
+                                        GameDetailsView(game: game)
+                                    } label: {
+                                        GameCard(game: game)
+                                    }
+                                    .buttonStyle(.plain)
                                 }
                             }
                         }

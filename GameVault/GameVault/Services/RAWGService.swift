@@ -112,4 +112,34 @@ struct RAWGService {
             search: query
         )
     }
+    func fetchGameDetails(id: Int) async throws -> Game {
+        guard let apiKey = APIConfig.apiKey,
+              !apiKey.isEmpty else {
+            throw RAWGError.missingAPIKey
+        }
+
+        var components = URLComponents(
+            string: "\(APIConfig.baseURL)/games/\(id)"
+        )
+
+        components?.queryItems = [
+            URLQueryItem(name: "key", value: apiKey)
+        ]
+
+        guard let url = components?.url else {
+            throw RAWGError.invalidURL
+        }
+
+        let (data, response) = try await URLSession.shared.data(from: url)
+
+        guard let httpResponse = response as? HTTPURLResponse,
+              (200...299).contains(httpResponse.statusCode) else {
+            throw RAWGError.invalidResponse
+        }
+
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+
+        return try decoder.decode(Game.self, from: data)
+    }
 }
