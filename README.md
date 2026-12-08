@@ -45,7 +45,7 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 **Optional Features**
 
 - [ ] User can rate and write personal reviews for games.
-- [ ] User can randomly select a game from their backlog.
+- [x] User can randomly select a game from their backlog.
 - [ ] User can filter and sort games by genre, platform, rating, and release date.
 - [ ] User can view personal gaming statistics.
 - [ ] User can track the number of hours played for each game.
@@ -250,6 +250,7 @@ Base URL: https://api.rawg.io/api
 - [x] Integrate FAU LLM, ChatGPT, and Gemini
 - [x] Improve game description formatting and loading states
 - [x] Enable navigation from My Vault to Game Details
+- [x] Implement random backlog game picker
 
 ### Sprint 3 - Final Development
 
