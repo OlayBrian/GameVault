@@ -37,7 +37,7 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 **Required Features**
 
 - [x] User can browse and discover video games.
-- [ ] User can search for video games by title.
+- [x] User can search for video games by title.
 - [ ] User can view detailed game information, including descriptions, genres, release dates, ratings, and supported platforms.
 - [ ] User can add and remove games from their personal gaming library.
 - [ ] User can update a game's status (Wishlist, Backlog, Playing, Completed, or Dropped).
@@ -52,6 +52,8 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 - [ ] User can create custom game collections.
 - [ ] User can receive personalized game recommendations.
 - [ ] User can view upcoming game releases.
+- [x] User can generate AI-powered game summaries.
+- [x] User can select between FAU LLM, ChatGPT, and Gemini.
 
 ### 2. Screen Archetypes
 
@@ -238,8 +240,8 @@ Base URL: https://api.rawg.io/api
 
 ### Sprint 2 - Required Features
 
-- [ ] Develop Search screen
-- [ ] Develop Game Details screen
+- [x] Develop Search screen
+- [x] Develop Game Details screen
 - [ ] Implement SwiftData persistence
 - [ ] Implement personal gaming library
 - [ ] Implement game status management

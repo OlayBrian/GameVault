@@ -61,6 +61,11 @@ struct GameDetailsView: View {
                 )
                 .foregroundStyle(.secondary)
                 .lineSpacing(5)
+                
+                if let description = displayedGame.descriptionRaw,
+                   !description.isEmpty {
+                    GameSummaryView(game: displayedGame)
+                }
 
                 Divider()
 
