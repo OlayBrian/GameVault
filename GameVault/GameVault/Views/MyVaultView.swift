@@ -17,17 +17,25 @@ struct MyVaultView: View {
     @State private var selectedStatus: GameStatus?
     @State private var showLibraryError = false
     @State private var libraryError = ""
+    @State private var randomGameID: Int?
 
     private var filteredGames: [SavedGame] {
         guard let selectedStatus else {
             return savedGames
         }
+        
 
         return savedGames.filter {
             $0.status == selectedStatus.rawValue
         }
     }
-
+    
+    private var backlogGames: [SavedGame] {
+        savedGames.filter {
+            $0.status == GameStatus.backlog.rawValue
+        }
+    }
+    
     var body: some View {
         NavigationStack {
             VStack(spacing: 12) {
@@ -42,6 +50,8 @@ struct MyVaultView: View {
                     )
                 } else {
 
+                    randomGamePicker
+                    
                     statusFilters
 
                     if filteredGames.isEmpty {
@@ -79,12 +89,72 @@ struct MyVaultView: View {
                 Color(red: 0.06, green: 0.08, blue: 0.12)
             )
             .navigationTitle("My Vault")
+            .navigationDestination(item: $randomGameID) { gameId in
+                SavedGameDetailsView(gameId: gameId)
+            }
             .alert("Library Error", isPresented: $showLibraryError) {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(libraryError)
             }
         }
+    }
+    
+    private var randomGamePicker: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 12) {
+                Image(systemName: "shuffle")
+                    .font(.title2)
+                    .foregroundStyle(.purple)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Can't decide what to play?")
+                        .font(.headline)
+
+                    Text("Let GameVault pick a game from your backlog.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            Button {
+                randomGameID = backlogGames.randomElement()?.gameId
+            } label: {
+                Label(
+                    "Pick a Random Game",
+                    systemImage: "shuffle"
+                )
+                .fontWeight(.semibold)
+                .frame(maxWidth: .infinity)
+                .padding(12)
+                .background(
+                    backlogGames.isEmpty
+                        ? Color.gray.opacity(0.2)
+                        : Color.purple
+                )
+                .foregroundStyle(.white)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+            .buttonStyle(.plain)
+            .disabled(backlogGames.isEmpty)
+
+            Text(
+                backlogGames.isEmpty
+                    ? "Add games to your backlog to use this feature."
+                    : "\(backlogGames.count) games in your backlog"
+            )
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity)
+        }
+        .padding()
+        .background(Color.purple.opacity(0.08))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay {
+            RoundedRectangle(cornerRadius: 14)
+                .stroke(Color.purple.opacity(0.3))
+        }
+        .padding(.horizontal)
     }
 
     private var statusFilters: some View {

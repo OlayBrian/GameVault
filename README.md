@@ -38,9 +38,9 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 
 - [x] User can browse and discover video games.
 - [x] User can search for video games by title.
-- [ ] User can view detailed game information, including descriptions, genres, release dates, ratings, and supported platforms.
-- [ ] User can add and remove games from their personal gaming library.
-- [ ] User can update a game's status (Wishlist, Backlog, Playing, Completed, or Dropped).
+- [x] User can view detailed game information, including descriptions, genres, release dates, ratings, and supported platforms.
+- [x] User can add and remove games from their personal gaming library.
+- [x] User can update a game's status (Wishlist, Backlog, Playing, Completed, or Dropped).
 
 **Optional Features**
 
@@ -220,6 +220,8 @@ Base URL: https://api.rawg.io/api
 - URLSession for network requests
 - Codable for JSON decoding
 - SwiftData for persistent local storage
+- FAU Trussed AI Gateway
+- FAU LLM, ChatGPT, and Gemini for AI-powered features
 
 ## Sprint Planning
 
@@ -237,18 +239,24 @@ Base URL: https://api.rawg.io/api
 - [x] Create reusable game cards
 - [x] Implement sensitive thumbnail filtering
 - [x] Create app icon
-
 ### Sprint 2 - Required Features
 
 - [x] Develop Search screen
 - [x] Develop Game Details screen
-- [ ] Implement SwiftData persistence
-- [ ] Implement personal gaming library
-- [ ] Implement game status management
+- [x] Implement SwiftData persistence
+- [x] Implement personal gaming library
+- [x] Implement game status management
+- [x] Implement AI-powered game summaries
+- [x] Integrate FAU LLM, ChatGPT, and Gemini
+- [x] Improve game description formatting and loading states
+- [x] Enable navigation from My Vault to Game Details
 
 ### Sprint 3 - Final Development
 
-- [ ] Implement optional features
+- [ ] Implement random backlog game picker
+- [ ] Implement personalized AI game recommendations
+- [ ] Implement personal game ratings and reviews
+- [ ] Implement personal gaming statistics
 - [ ] Improve UI and styling
 - [ ] Perform application testing
 - [ ] Fix bugs
