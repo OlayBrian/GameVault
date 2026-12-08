@@ -254,7 +254,6 @@ Base URL: https://api.rawg.io/api
 
 ### Sprint 3 - Final Development
 
-- [ ] Implement random backlog game picker
 - [ ] Implement personalized AI game recommendations
 - [ ] Implement personal game ratings and reviews
 - [ ] Implement personal gaming statistics
