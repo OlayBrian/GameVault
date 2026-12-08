@@ -10,6 +10,13 @@ import SwiftData
 
 struct GameDetailsView: View {
     let game: Game
+    
+    let detailsAlreadyLoaded: Bool
+
+    init(game: Game, detailsAlreadyLoaded: Bool = false) {
+        self.game = game
+        self.detailsAlreadyLoaded = detailsAlreadyLoaded
+    }
 
     @StateObject private var viewModel = GameDetailsViewModel()
     @Environment(\.modelContext) private var modelContext
@@ -74,7 +81,9 @@ struct GameDetailsView: View {
                     .fontWeight(.bold)
 
                 if viewModel.isLoading ||
-                    (viewModel.game == nil && viewModel.errorMessage == nil) {
+                    (!detailsAlreadyLoaded &&
+                     viewModel.game == nil &&
+                     viewModel.errorMessage == nil) {
 
                     ProgressView("Loading description...")
                         .frame(maxWidth: .infinity)
@@ -140,7 +149,9 @@ struct GameDetailsView: View {
         .navigationTitle("Game Details")
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            await viewModel.fetchDetails(id: game.id)
+            if !detailsAlreadyLoaded {
+                await viewModel.fetchDetails(id: game.id)
+            }
         }
         .alert("Library Error", isPresented: $showLibraryError) {
             Button("OK", role: .cancel) {}

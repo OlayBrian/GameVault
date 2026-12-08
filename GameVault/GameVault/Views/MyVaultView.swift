@@ -128,32 +128,39 @@ struct MyVaultView: View {
 
     private func gameRow(_ game: SavedGame) -> some View {
         HStack(spacing: 14) {
-            AsyncImage(
-                url: URL(string: game.backgroundImage ?? "")
-            ) { image in
-                image
-                    .resizable()
-                    .scaledToFill()
-            } placeholder: {
-                ZStack {
-                    Color.gray.opacity(0.2)
+            NavigationLink {
+                SavedGameDetailsView(gameId: game.gameId)
+            } label: {
+                HStack(spacing: 14) {
+                    AsyncImage(
+                        url: URL(string: game.backgroundImage ?? "")
+                    ) { image in
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    } placeholder: {
+                        ZStack {
+                            Color.gray.opacity(0.2)
 
-                    Image(systemName: "gamecontroller")
-                        .foregroundStyle(.secondary)
+                            Image(systemName: "gamecontroller")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .frame(width: 90, height: 70)
+                    .clipped()
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+
+                    Text(game.name)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+
+                    Spacer()
                 }
+                .contentShape(Rectangle())
             }
-            .frame(width: 90, height: 70)
-            .clipped()
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .buttonStyle(.plain)
 
-            VStack(alignment: .leading, spacing: 8) {
-                Text(game.name)
-                    .font(.headline)
-
-                statusMenu(for: game)
-            }
-
-            Spacer()
+            statusMenu(for: game)
         }
         .padding(.vertical, 4)
     }
