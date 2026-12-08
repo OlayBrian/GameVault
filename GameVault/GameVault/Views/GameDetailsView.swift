@@ -61,7 +61,12 @@ struct GameDetailsView: View {
                     Label(released, systemImage: "calendar")
                         .foregroundStyle(.secondary)
                 }
+                
                 vaultButton
+                
+                if let savedGame {
+                    statusMenu(for: savedGame)
+                }
                 Divider()
 
                 Text("About the Game")
@@ -144,6 +149,51 @@ struct GameDetailsView: View {
         }
     }
     
+    private func statusMenu(for savedGame: SavedGame) -> some View {
+        let currentStatus = GameStatus(rawValue: savedGame.status)
+            ?? .wishlist
+
+        return Menu {
+            ForEach(GameStatus.allCases) { status in
+                Button {
+                    updateStatus(savedGame, to: status)
+                } label: {
+                    Label(status.rawValue, systemImage: status.icon)
+                }
+            }
+        } label: {
+            HStack {
+                Label(
+                    currentStatus.rawValue,
+                    systemImage: currentStatus.icon
+                )
+
+                Spacer()
+
+                Image(systemName: "chevron.down")
+            }
+            .fontWeight(.semibold)
+            .foregroundStyle(currentStatus.color)
+            .padding(14)
+            .background(currentStatus.color.opacity(0.12))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+        }
+    }
+    
+    private func updateStatus(
+        _ savedGame: SavedGame,
+        to status: GameStatus
+    ) {
+        savedGame.status = status.rawValue
+
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            libraryError = error.localizedDescription
+            showLibraryError = true
+        }
+    }
     private var vaultButton: some View {
         Button {
             toggleSavedGame()

@@ -6,8 +6,6 @@
 //
 
 import SwiftUI
-
-import SwiftUI
 import SwiftData
 
 struct MyVaultView: View {
@@ -16,12 +14,24 @@ struct MyVaultView: View {
     @Query(sort: \SavedGame.dateAdded, order: .reverse)
     private var savedGames: [SavedGame]
 
+    @State private var selectedStatus: GameStatus?
     @State private var showLibraryError = false
     @State private var libraryError = ""
 
+    private var filteredGames: [SavedGame] {
+        guard let selectedStatus else {
+            return savedGames
+        }
+
+        return savedGames.filter {
+            $0.status == selectedStatus.rawValue
+        }
+    }
+
     var body: some View {
         NavigationStack {
-            Group {
+            VStack(spacing: 12) {
+
                 if savedGames.isEmpty {
                     ContentUnavailableView(
                         "Your Vault is Empty",
@@ -31,21 +41,34 @@ struct MyVaultView: View {
                         )
                     )
                 } else {
-                    List {
-                        Section {
-                            ForEach(savedGames, id: \.gameId) { game in
-                                gameRow(game)
-                                    .listRowBackground(
-                                        Color.white.opacity(0.04)
-                                    )
+
+                    statusFilters
+
+                    if filteredGames.isEmpty {
+                        ContentUnavailableView(
+                            "No Games Found",
+                            systemImage: "gamecontroller",
+                            description: Text(
+                                "There are no games with this status."
+                            )
+                        )
+                    } else {
+                        List {
+                            Section {
+                                ForEach(filteredGames, id: \.gameId) { game in
+                                    gameRow(game)
+                                        .listRowBackground(
+                                            Color.white.opacity(0.04)
+                                        )
+                                }
+                                .onDelete(perform: deleteGames)
+                            } header: {
+                                Text("\(filteredGames.count) Saved Games")
                             }
-                            .onDelete(perform: deleteGames)
-                        } header: {
-                            Text("\(savedGames.count) Saved Games")
                         }
+                        .listStyle(.insetGrouped)
+                        .scrollContentBackground(.hidden)
                     }
-                    .listStyle(.insetGrouped)
-                    .scrollContentBackground(.hidden)
                 }
             }
             .frame(
@@ -62,6 +85,45 @@ struct MyVaultView: View {
                 Text(libraryError)
             }
         }
+    }
+
+    private var statusFilters: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+
+                filterButton("All", status: nil)
+
+                ForEach(GameStatus.allCases) { status in
+                    filterButton(
+                        status.rawValue,
+                        status: status
+                    )
+                }
+            }
+            .padding(.horizontal)
+        }
+    }
+
+    private func filterButton(
+        _ title: String,
+        status: GameStatus?
+    ) -> some View {
+        Button {
+            selectedStatus = status
+        } label: {
+            Text(title)
+                .font(.subheadline)
+                .fontWeight(.medium)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 9)
+                .background(
+                    selectedStatus == status
+                        ? Color.purple
+                        : Color.white.opacity(0.08)
+                )
+                .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
     }
 
     private func gameRow(_ game: SavedGame) -> some View {
@@ -84,13 +146,11 @@ struct MyVaultView: View {
             .clipped()
             .clipShape(RoundedRectangle(cornerRadius: 8))
 
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text(game.name)
                     .font(.headline)
 
-                Text(game.status)
-                    .font(.subheadline)
-                    .foregroundStyle(.purple)
+                statusMenu(for: game)
             }
 
             Spacer()
@@ -98,9 +158,63 @@ struct MyVaultView: View {
         .padding(.vertical, 4)
     }
 
+    private func statusMenu(for game: SavedGame) -> some View {
+        let currentStatus = GameStatus(rawValue: game.status)
+            ?? .wishlist
+
+        return Menu {
+            ForEach(GameStatus.allCases) { status in
+                Button {
+                    updateStatus(game, to: status)
+                } label: {
+                    Label(
+                        status.rawValue,
+                        systemImage: status.icon
+                    )
+                }
+            }
+        } label: {
+            HStack(spacing: 5) {
+                Image(systemName: currentStatus.icon)
+
+                Text(currentStatus.rawValue)
+
+                Image(systemName: "chevron.down")
+                    .font(.caption2)
+            }
+            .font(.caption)
+            .fontWeight(.medium)
+            .foregroundStyle(currentStatus.color)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(currentStatus.color.opacity(0.12))
+            .clipShape(Capsule())
+        }
+        .buttonStyle(.borderless)
+    }
+
+    private func updateStatus(
+        _ game: SavedGame,
+        to status: GameStatus
+    ) {
+        game.status = status.rawValue
+
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            libraryError = error.localizedDescription
+            showLibraryError = true
+        }
+    }
+
     private func deleteGames(at offsets: IndexSet) {
-        for index in offsets {
-            modelContext.delete(savedGames[index])
+        let gamesToDelete = offsets.map {
+            filteredGames[$0]
+        }
+
+        for game in gamesToDelete {
+            modelContext.delete(game)
         }
 
         do {

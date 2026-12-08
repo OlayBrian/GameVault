@@ -5,7 +5,7 @@
 //  Created by Brian Ribeiro on 12/8/26.
 //
 
-import Foundation
+import SwiftUI
 
 enum GameStatus: String, CaseIterable, Identifiable {
     case wishlist = "Wishlist"
@@ -30,6 +30,21 @@ enum GameStatus: String, CaseIterable, Identifiable {
             return "checkmark.circle"
         case .dropped:
             return "xmark.circle"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .wishlist:
+            return .pink
+        case .backlog:
+            return .purple
+        case .playing:
+            return .blue
+        case .completed:
+            return .green
+        case .dropped:
+            return .red
         }
     }
 }
