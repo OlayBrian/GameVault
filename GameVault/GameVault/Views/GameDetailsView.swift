@@ -6,14 +6,24 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct GameDetailsView: View {
     let game: Game
 
     @StateObject private var viewModel = GameDetailsViewModel()
+    @Environment(\.modelContext) private var modelContext
+    @Query private var savedGames: [SavedGame]
+
+    @State private var showLibraryError = false
+    @State private var libraryError = ""
 
     private var displayedGame: Game {
         viewModel.game ?? game
+    }
+    
+    private var savedGame: SavedGame? {
+        savedGames.first { $0.gameId == game.id }
     }
     
     private var formattedDescription: String {
@@ -51,7 +61,7 @@ struct GameDetailsView: View {
                     Label(released, systemImage: "calendar")
                         .foregroundStyle(.secondary)
                 }
-
+                vaultButton
                 Divider()
 
                 Text("About the Game")
@@ -127,8 +137,59 @@ struct GameDetailsView: View {
         .task {
             await viewModel.fetchDetails(id: game.id)
         }
+        .alert("Library Error", isPresented: $showLibraryError) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(libraryError)
+        }
     }
+    
+    private var vaultButton: some View {
+        Button {
+            toggleSavedGame()
+        } label: {
+            Label(
+                savedGame == nil
+                    ? "Add to My Vault"
+                    : "Remove from My Vault",
+                systemImage: savedGame == nil
+                    ? "plus.circle.fill"
+                    : "checkmark.circle.fill"
+            )
+            .fontWeight(.semibold)
+            .frame(maxWidth: .infinity)
+            .padding(14)
+            .background(
+                savedGame == nil
+                    ? Color.purple
+                    : Color.green.opacity(0.15)
+            )
+            .foregroundStyle(
+                savedGame == nil
+                    ? Color.white
+                    : Color.green
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+    }
+    
+    private func toggleSavedGame() {
+        if let savedGame = savedGame {
+            modelContext.delete(savedGame)
+        } else {
+            let newGame = SavedGame(game: displayedGame)
+            modelContext.insert(newGame)
+        }
 
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            libraryError = error.localizedDescription
+            showLibraryError = true
+        }
+    }
     private var coverImage: some View {
         GeometryReader { geometry in
             AsyncImage(

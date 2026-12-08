@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct GameVaultApp: App {
@@ -13,5 +14,6 @@ struct GameVaultApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: SavedGame.self)
     }
 }
