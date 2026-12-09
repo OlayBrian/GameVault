@@ -124,7 +124,7 @@ struct DiscoverView: View {
     private func featuredGame(_ game: Game) -> some View {
         ZStack(alignment: .bottomLeading) {
             GeometryReader { geometry in
-                AsyncImage(
+                CachedAsyncImage(
                     url: URL(string: game.backgroundImage ?? "")
                 ) { image in
                     image

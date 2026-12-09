@@ -253,7 +253,7 @@ struct GameDetailsView: View {
     }
     private var coverImage: some View {
         GeometryReader { geometry in
-            AsyncImage(
+            CachedAsyncImage(
                 url: URL(
                     string: displayedGame.backgroundImage ?? ""
                 )

@@ -202,7 +202,7 @@ struct MyVaultView: View {
                 SavedGameDetailsView(gameId: game.gameId)
             } label: {
                 HStack(spacing: 14) {
-                    AsyncImage(
+                    CachedAsyncImage(
                         url: URL(string: game.backgroundImage ?? "")
                     ) { image in
                         image

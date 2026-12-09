@@ -29,7 +29,7 @@ struct GameCard: View {
                             .foregroundStyle(.secondary)
                         }
                     } else {
-                        AsyncImage(
+                        CachedAsyncImage(
                             url: URL(string: game.backgroundImage ?? "")
                         ) { image in
                             image
