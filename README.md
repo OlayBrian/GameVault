@@ -271,7 +271,7 @@ Base URL: https://api.rawg.io/api
 - [ ] Finalize documentation
 - [ ] Record final project presentation
 
-## ## Video Walkthroughs
+## Video Walkthroughs
 
 ### Sprint 1
 
