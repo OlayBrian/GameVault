@@ -306,12 +306,3 @@ AI-powered summaries, personal library management, game status
 filtering, and random backlog selection.
 
 
-
-### Sprint 1
-
-Implemented the initial application structure, tab navigation, 
-RAWG API integration, and Discover screen. Users can browse 
-featured, popular, and recently released video games.
-
-<img src="Sprint1Walkthrough.gif" width="300">
-
