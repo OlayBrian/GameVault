@@ -12,6 +12,7 @@ Original App Design Project
 4. [Schema](#schema)
 5. [Sprint Planning](#sprint-planning)
 6. [Video Walkthroughs](#video-walkthroughs)
+7. [Demo Day Preparation](#demo-day-preparation)
 ## Overview
 
 ### Description
@@ -251,9 +252,16 @@ Base URL: https://api.rawg.io/api
 - [x] Improve game description formatting and loading states
 - [x] Enable navigation from My Vault to Game Details
 - [x] Implement random backlog game picker
+- [x] Implement image caching
+- [x] Implement progressive image loading
+- [x] Implement network-aware image quality
 
 ### Sprint 3 - Final Development
 
+- [ ] Implement Firebase Authentication
+- [ ] Implement login and signup screens
+- [ ] Implement Firebase Firestore for cloud data persistence
+- [ ] Create splash/intro screen
 - [ ] Implement personalized AI game recommendations
 - [ ] Implement personal game ratings and reviews
 - [ ] Implement personal gaming statistics
@@ -261,8 +269,43 @@ Base URL: https://api.rawg.io/api
 - [ ] Perform application testing
 - [ ] Fix bugs
 - [ ] Finalize documentation
+- [ ] Record final project presentation
 
-## Video Walkthroughs
+## ## Video Walkthroughs
+
+### Sprint 1
+
+Implemented the initial application structure, tab navigation,
+RAWG API integration, and Discover screen. Users can browse
+featured, popular, and recently released video games.
+
+<img src="Sprint1Walkthrough.gif" width="300">
+
+### Sprint 2
+
+Implemented game search, detailed game information, SwiftData
+persistence, personal gaming library, and game status management.
+
+Users can add and remove games from their personal library,
+update game statuses, filter their library, and randomly select
+a game from their backlog.
+
+Additional features include AI-powered game summaries using
+FAU LLM, ChatGPT, and Gemini, as well as image caching,
+progressive image loading, and network-aware image quality.
+
+<img src="Sprint2Walkthrough.gif" width="300">
+
+## Demo Day Preparation
+
+### Product Demo Video
+
+The following video demonstrates GameVault's core functionality,
+including game discovery, search, detailed game information,
+AI-powered summaries, personal library management, game status
+filtering, and random backlog selection.
+
+
 
 ### Sprint 1
 
