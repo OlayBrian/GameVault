@@ -125,7 +125,8 @@ struct DiscoverView: View {
         ZStack(alignment: .bottomLeading) {
             GeometryReader { geometry in
                 CachedAsyncImage(
-                    url: URL(string: game.backgroundImage ?? "")
+                    url: URL(string: game.backgroundImage ?? ""),
+                    upgradeQuality: true
                 ) { image in
                     image
                         .resizable()

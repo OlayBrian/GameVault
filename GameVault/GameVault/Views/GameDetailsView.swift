@@ -254,9 +254,8 @@ struct GameDetailsView: View {
     private var coverImage: some View {
         GeometryReader { geometry in
             CachedAsyncImage(
-                url: URL(
-                    string: displayedGame.backgroundImage ?? ""
-                )
+                url: URL(string: displayedGame.backgroundImage ?? ""),
+                upgradeQuality: true
             ) { image in
                 image
                     .resizable()
