@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BD3D964D30CA35BD00AB689E /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = BD3D964C30CA35BD00AB689E /* FirebaseAuth */; };
+		BD3D964F30CA35BD00AB689E /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = BD3D964E30CA35BD00AB689E /* FirebaseFirestore */; };
 		BD63E06D30C2189A0073CD94 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = BD63E06C30C2189A0073CD94 /* README.md */; };
 		BD63E07530C218CF0073CD94 /* .env in Resources */ = {isa = PBXBuildFile; fileRef = BD63E07430C218CD0073CD94 /* .env */; };
 		BD7E756A30C76266005A4BA1 /* brainstorming.md in Resources */ = {isa = PBXBuildFile; fileRef = BD7E756930C76266005A4BA1 /* brainstorming.md */; };
@@ -33,6 +35,8 @@
 		BD63E05B30C218840073CD94 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				BD3D964D30CA35BD00AB689E /* FirebaseAuth in Frameworks */,
+				BD3D964F30CA35BD00AB689E /* FirebaseFirestore in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -75,6 +79,10 @@
 				BD63E06030C218840073CD94 /* GameVault */,
 			);
 			name = GameVault;
+			packageProductDependencies = (
+				BD3D964C30CA35BD00AB689E /* FirebaseAuth */,
+				BD3D964E30CA35BD00AB689E /* FirebaseFirestore */,
+			);
 			productName = GameVault;
 			productReference = BD63E05E30C218840073CD94 /* GameVault.app */;
 			productType = "com.apple.product-type.application";
@@ -103,6 +111,9 @@
 			);
 			mainGroup = BD63E05530C218840073CD94;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				BD3D964B30CA35BD00AB689E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BD63E05F30C218840073CD94 /* Products */;
 			projectDirPath = "";
@@ -339,6 +350,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BD3D964B30CA35BD00AB689E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BD3D964C30CA35BD00AB689E /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BD3D964B30CA35BD00AB689E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		BD3D964E30CA35BD00AB689E /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BD3D964B30CA35BD00AB689E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = BD63E05630C218840073CD94 /* Project object */;
 	validationLevel = 1;
