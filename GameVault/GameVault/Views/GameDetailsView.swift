@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct GameDetailsView: View {
     let game: Game
@@ -19,8 +18,8 @@ struct GameDetailsView: View {
     }
 
     @StateObject private var viewModel = GameDetailsViewModel()
-    @Environment(\.modelContext) private var modelContext
-    @Query private var savedGames: [SavedGame]
+    @EnvironmentObject private var firestoreService: FirestoreService
+    @State private var isUpdatingLibrary = false
 
     @State private var showLibraryError = false
     @State private var libraryError = ""
@@ -29,8 +28,8 @@ struct GameDetailsView: View {
         viewModel.game ?? game
     }
     
-    private var savedGame: SavedGame? {
-        savedGames.first { $0.gameId == game.id }
+    private var savedGame: FirestoreSavedGame? {
+        firestoreService.savedGames.first { $0.gameId == game.id }
     }
     
     private var formattedDescription: String {
@@ -70,10 +69,21 @@ struct GameDetailsView: View {
                 }
                 
                 vaultButton
+                    .disabled(
+                            isUpdatingLibrary ||
+                            firestoreService.isLoading ||
+                            firestoreService.errorMessage != nil
+                        )
+
+                    if let savedGame {
+                        statusMenu(for: savedGame)
+                            .disabled(
+                                isUpdatingLibrary ||
+                                firestoreService.isLoading ||
+                                firestoreService.errorMessage != nil
+                            )
+                    }
                 
-                if let savedGame {
-                    statusMenu(for: savedGame)
-                }
                 Divider()
 
                 Text("About the Game")
@@ -160,7 +170,7 @@ struct GameDetailsView: View {
         }
     }
     
-    private func statusMenu(for savedGame: SavedGame) -> some View {
+    private func statusMenu(for savedGame: FirestoreSavedGame) -> some View {
         let currentStatus = GameStatus(rawValue: savedGame.status)
             ?? .wishlist
 
@@ -192,17 +202,25 @@ struct GameDetailsView: View {
     }
     
     private func updateStatus(
-        _ savedGame: SavedGame,
+        _ savedGame: FirestoreSavedGame,
         to status: GameStatus
     ) {
-        savedGame.status = status.rawValue
+        guard !isUpdatingLibrary else { return }
 
-        do {
-            try modelContext.save()
-        } catch {
-            modelContext.rollback()
-            libraryError = error.localizedDescription
-            showLibraryError = true
+        isUpdatingLibrary = true
+
+        Task {
+            defer { isUpdatingLibrary = false }
+
+            do {
+                try await firestoreService.updateStatus(
+                    gameID: savedGame.gameId,
+                    to: status
+                )
+            } catch {
+                libraryError = error.localizedDescription
+                showLibraryError = true
+            }
         }
     }
     private var vaultButton: some View {
@@ -233,22 +251,40 @@ struct GameDetailsView: View {
             .clipShape(RoundedRectangle(cornerRadius: 12))
         }
         .buttonStyle(.plain)
+        .disabled(
+            isUpdatingLibrary ||
+            firestoreService.isLoading ||
+            firestoreService.errorMessage != nil
+        )
     }
     
     private func toggleSavedGame() {
-        if let savedGame = savedGame {
-            modelContext.delete(savedGame)
-        } else {
-            let newGame = SavedGame(game: displayedGame)
-            modelContext.insert(newGame)
+        guard !isUpdatingLibrary,
+              !firestoreService.isLoading,
+              firestoreService.errorMessage == nil else {
+            return
         }
 
-        do {
-            try modelContext.save()
-        } catch {
-            modelContext.rollback()
-            libraryError = error.localizedDescription
-            showLibraryError = true
+        isUpdatingLibrary = true
+
+        let existingGameID = savedGame?.gameId
+        let gameToSave = displayedGame
+
+        Task {
+            defer { isUpdatingLibrary = false }
+
+            do {
+                if let existingGameID {
+                    try await firestoreService.removeGame(
+                        gameID: existingGameID
+                    )
+                } else {
+                    try await firestoreService.addGame(gameToSave)
+                }
+            } catch {
+                libraryError = error.localizedDescription
+                showLibraryError = true
+            }
         }
     }
     private var coverImage: some View {

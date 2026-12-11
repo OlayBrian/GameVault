@@ -6,22 +6,25 @@
 //
 
 import SwiftUI
-import SwiftData
 import FirebaseAuth
 
 struct MyVaultView: View {
-    @EnvironmentObject private var authService: AuthService
-    @Environment(\.modelContext) private var modelContext
 
-    @Query(sort: \SavedGame.dateAdded, order: .reverse)
-    private var savedGames: [SavedGame]
+    @EnvironmentObject private var authService: AuthService
+    @EnvironmentObject private var firestoreService: FirestoreService
+
+    @State private var isUpdatingLibrary = false
+
+    private var savedGames: [FirestoreSavedGame] {
+        firestoreService.savedGames
+    }
 
     @State private var selectedStatus: GameStatus?
     @State private var showLibraryError = false
     @State private var libraryError = ""
     @State private var randomGameID: Int?
 
-    private var filteredGames: [SavedGame] {
+    private var filteredGames: [FirestoreSavedGame] {
         guard let selectedStatus else {
             return savedGames
         }
@@ -32,7 +35,7 @@ struct MyVaultView: View {
         }
     }
     
-    private var backlogGames: [SavedGame] {
+    private var backlogGames: [FirestoreSavedGame] {
         savedGames.filter {
             $0.status == GameStatus.backlog.rawValue
         }
@@ -42,7 +45,16 @@ struct MyVaultView: View {
         NavigationStack {
             VStack(spacing: 12) {
 
-                if savedGames.isEmpty {
+                if firestoreService.isLoading {
+                    ProgressView("Loading your vault...")
+                        .tint(.purple)
+                } else if let error = firestoreService.errorMessage {
+                    ContentUnavailableView(
+                        "Unable to Load Library",
+                        systemImage: "exclamationmark.triangle",
+                        description: Text(error)
+                    )
+                } else if savedGames.isEmpty {
                     ContentUnavailableView(
                         "Your Vault is Empty",
                         systemImage: "gamecontroller",
@@ -221,7 +233,7 @@ struct MyVaultView: View {
         .buttonStyle(.plain)
     }
 
-    private func gameRow(_ game: SavedGame) -> some View {
+    private func gameRow(_ game: FirestoreSavedGame) -> some View {
         HStack(spacing: 14) {
             NavigationLink {
                 SavedGameDetailsView(gameId: game.gameId)
@@ -260,7 +272,7 @@ struct MyVaultView: View {
         .padding(.vertical, 4)
     }
 
-    private func statusMenu(for game: SavedGame) -> some View {
+    private func statusMenu(for game: FirestoreSavedGame) -> some View {
         let currentStatus = GameStatus(rawValue: game.status)
             ?? .wishlist
 
@@ -296,35 +308,50 @@ struct MyVaultView: View {
     }
 
     private func updateStatus(
-        _ game: SavedGame,
+        _ game: FirestoreSavedGame,
         to status: GameStatus
     ) {
-        game.status = status.rawValue
+        guard !isUpdatingLibrary else { return }
 
-        do {
-            try modelContext.save()
-        } catch {
-            modelContext.rollback()
-            libraryError = error.localizedDescription
-            showLibraryError = true
+        isUpdatingLibrary = true
+
+        Task {
+            defer { isUpdatingLibrary = false }
+
+            do {
+                try await firestoreService.updateStatus(
+                    gameID: game.gameId,
+                    to: status
+                )
+            } catch {
+                libraryError = error.localizedDescription
+                showLibraryError = true
+            }
         }
     }
 
     private func deleteGames(at offsets: IndexSet) {
-        let gamesToDelete = offsets.map {
-            filteredGames[$0]
+        guard !isUpdatingLibrary else { return }
+
+        let gameIDs = offsets.map {
+            filteredGames[$0].gameId
         }
 
-        for game in gamesToDelete {
-            modelContext.delete(game)
-        }
+        isUpdatingLibrary = true
 
-        do {
-            try modelContext.save()
-        } catch {
-            modelContext.rollback()
-            libraryError = error.localizedDescription
-            showLibraryError = true
+        Task {
+            defer { isUpdatingLibrary = false }
+
+            do {
+                for gameID in gameIDs {
+                    try await firestoreService.removeGame(
+                        gameID: gameID
+                    )
+                }
+            } catch {
+                libraryError = error.localizedDescription
+                showLibraryError = true
+            }
         }
     }
 }
@@ -332,5 +359,5 @@ struct MyVaultView: View {
 #Preview {
     MyVaultView()
         .environmentObject(AuthService())
-        .modelContainer(for: SavedGame.self, inMemory: true)
+        .environmentObject(FirestoreService())
 }
