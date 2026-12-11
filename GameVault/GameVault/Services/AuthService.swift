@@ -38,6 +38,13 @@ class AuthService: ObservableObject {
                 password: password
             )
         } catch {
+            let nsError = error as NSError
+
+            print("Firebase Auth Error:")
+            print("Domain: \(nsError.domain)")
+            print("Code: \(nsError.code)")
+            print("Details: \(nsError.userInfo)")
+
             errorMessage = error.localizedDescription
         }
     }

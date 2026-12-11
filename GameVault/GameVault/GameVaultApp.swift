@@ -23,10 +23,25 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 struct GameVaultApp: App {
 
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    @StateObject private var authService = AuthService()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Group {
+                if authService.isLoading {
+                    ProgressView()
+                        .tint(.purple)
+                } else if authService.user != nil {
+                    ContentView()
+                } else {
+                    LoginView()
+                }
+            }
+            .environmentObject(authService)
+            .preferredColorScheme(.dark)
+            .task {
+                authService.startListening()
+            }
         }
         .modelContainer(for: SavedGame.self)
     }

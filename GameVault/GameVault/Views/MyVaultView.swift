@@ -7,8 +7,10 @@
 
 import SwiftUI
 import SwiftData
+import FirebaseAuth
 
 struct MyVaultView: View {
+    @EnvironmentObject private var authService: AuthService
     @Environment(\.modelContext) private var modelContext
 
     @Query(sort: \SavedGame.dateAdded, order: .reverse)
@@ -89,6 +91,29 @@ struct MyVaultView: View {
                 Color(red: 0.06, green: 0.08, blue: 0.12)
             )
             .navigationTitle("My Vault")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        if let email = authService.user?.email {
+                            Text(email)
+                        }
+
+                        Button(role: .destructive) {
+                            authService.logout()
+
+                            if !authService.errorMessage.isEmpty {
+                                libraryError = authService.errorMessage
+                                showLibraryError = true
+                            }
+                        } label: {
+                            Label("Log Out", systemImage: "rectangle.portrait.and.arrow.right")
+                        }
+                    } label: {
+                        Image(systemName: "gearshape")
+                            .foregroundStyle(.purple)
+                    }
+                }
+            }
             .navigationDestination(item: $randomGameID) { gameId in
                 SavedGameDetailsView(gameId: gameId)
             }
@@ -306,5 +331,6 @@ struct MyVaultView: View {
 
 #Preview {
     MyVaultView()
+        .environmentObject(AuthService())
         .modelContainer(for: SavedGame.self, inMemory: true)
 }
