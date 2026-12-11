@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import SwiftData
+//import SwiftData
 import FirebaseCore
 import FirebaseAuth
 
@@ -55,6 +55,6 @@ struct GameVaultApp: App {
                 }
             }
         }
-        .modelContainer(for: SavedGame.self)
+        //.modelContainer(for: SavedGame.self)
     }
 }

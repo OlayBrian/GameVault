@@ -23,9 +23,22 @@
 		BD7E756B30C762A3005A4BA1 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; name = .gitignore; path = ../.gitignore; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		BDDDE73130CCBE74003B10E7 /* Exceptions for "GameVault" folder in "GameVault" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/SavedGame.swift,
+			);
+			target = BD63E05D30C218840073CD94 /* GameVault */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		BD63E06030C218840073CD94 /* GameVault */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BDDDE73130CCBE74003B10E7 /* Exceptions for "GameVault" folder in "GameVault" target */,
+			);
 			path = GameVault;
 			sourceTree = "<group>";
 		};
