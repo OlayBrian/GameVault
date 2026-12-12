@@ -464,8 +464,3 @@ The final presentation demonstrates the completed GameVault application, includi
 - Adaptive image caching
 - Code walkthrough
 - Lessons learned throughout development
-
-**Final Video Presentation:**
-[Watch the Final GameVault Presentation](REPLACE_WITH_YOUTUBE_URL)
-[Watch the Final GameVault Presentation](REPLACE_WITH_YOUTUBE_URL)
-
