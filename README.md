@@ -3,7 +3,6 @@ Original App Design Project
 ===
 
 # GameVault
-
 ## Table of Contents
 
 1. [Overview](#overview)
@@ -11,13 +10,19 @@ Original App Design Project
 3. [Wireframes](#wireframes)
 4. [Schema](#schema)
 5. [Sprint Planning](#sprint-planning)
-6. [Video Walkthroughs](#video-walkthroughs)
-7. [Demo Day Preparation](#demo-day-preparation)
+6. [Final Project Requirements](#final-project-requirements)
+7. [Video Walkthroughs](#video-walkthroughs)
 ## Overview
 
 ### Description
 
-GameVault is a mobile application designed to help gamers discover, organize, and track video games across multiple platforms. Users can explore new and popular games, search for specific titles, and view detailed information about each game. The app allows users to create a personal gaming library, categorize games based on their progress, and rate and review their gaming experiences. GameVault also helps users decide what to play next by randomly selecting a game from their backlog. The goal is to provide gamers with a centralized and user-friendly platform to manage their gaming collections and discover new games.
+GameVault is a mobile application designed to help gamers discover, organize, and track video games across multiple platforms. Users can explore popular and recently released games, search for specific titles, and view detailed game information using the RAWG Video Games Database API.
+
+Users can create an account, manage their personal gaming library, and categorize games based on their playing status. Firebase Authentication and Cloud Firestore allow users to securely access their individual gaming libraries across devices.
+
+GameVault also helps users decide what to play next by randomly selecting a game from their backlog. Additionally, users can generate AI-powered game summaries through the FAU Trussed AI gateway using FAU LLM, ChatGPT, or Gemini.
+
+The goal of GameVault is to provide gamers with a centralized and user-friendly platform to manage their gaming collections and discover new games.
 
 ### App Evaluation
 
@@ -42,6 +47,10 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 - [x] User can view detailed game information, including descriptions, genres, release dates, ratings, and supported platforms.
 - [x] User can add and remove games from their personal gaming library.
 - [x] User can update a game's status (Wishlist, Backlog, Playing, Completed, or Dropped).
+- [x] User can create an account, log in, and log out using Firebase Authentication.
+- [x] User can access their personal gaming library through Firebase Firestore.
+- [x] User can generate AI-powered game summaries using the FAU Trussed AI gateway.
+- [x] User can view a splash screen displaying the developer's name and Z number.
 
 **Optional Features**
 
@@ -53,13 +62,24 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 - [ ] User can create custom game collections.
 - [ ] User can receive personalized game recommendations.
 - [ ] User can view upcoming game releases.
-- [x] User can generate AI-powered game summaries.
 - [x] User can select between FAU LLM, ChatGPT, and Gemini.
+- [x] User can filter saved games by playing status.
+- [x] User can benefit from adaptive image loading and caching.
 
 ### 2. Screen Archetypes
 
+- Splash / Intro Screen
+  - User can view the GameVault logo, developer name, and Z number.
+  - The application preloads initial game data during startup.
+
+- Login / Signup Screen
+  - User can create an account using their email and password.
+  - User can log into an existing account.
+  - User remains authenticated across application launches.
+
 - Discover Screen
-  - User can browse popular, trending, and recently released video games.
+  - User can browse popular and recently released video games.
+  - User can select a featured game or browse available games.
   - User can select a game to view its details.
 
 - Search Screen
@@ -70,11 +90,15 @@ GameVault is a mobile application designed to help gamers discover, organize, an
   - User can view a game's description, cover art, genres, ratings, release date, and supported platforms.
   - User can add or remove a game from their personal library.
   - User can update a game's playing status.
+  - User can generate AI-powered game summaries.
+  - User can select between multiple AI providers.
 
 - My Vault Screen
   - User can view their personal gaming library.
   - User can browse games categorized by their playing status.
-  - User can select a saved game to view or update its information.
+  - User can update or remove saved games.
+  - User can randomly select a game from their backlog.
+  - User can view their account email and log out.
 
 ### 3. Navigation
 
@@ -85,6 +109,13 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 - My Vault
 
 **Flow Navigation (Screen to Screen)**
+
+- Splash Screen
+  - Login / Signup Screen (unauthenticated user)
+  - Discover Screen (authenticated user)
+
+- Login / Signup Screen
+  - Discover Screen
 
 - Discover Screen
   - Game Details Screen
@@ -97,6 +128,8 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 
 - My Vault Screen
   - Game Details Screen
+  - Random Backlog Game Details
+  - Login Screen (logout)
 
 ## Wireframes
 
@@ -152,19 +185,21 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 | platforms | [Platform] | List of supported gaming platforms |
 | metacritic | Int? | Metacritic score of the game |
 
-#### SavedGame
+#### FirestoreSavedGame
 
 | Property | Type | Description |
 |----------|------|-------------|
-| id | UUID | Unique identifier for the saved game |
-| gameId | Int | Identifier of the game from the RAWG API |
+| id | String | Computed identifier based on the RAWG game ID |
+| gameId | Int | Unique identifier from the RAWG API |
 | name | String | Name of the saved game |
 | backgroundImage | String? | URL of the game's image |
 | status | String | Wishlist, Backlog, Playing, Completed, or Dropped |
-| personalRating | Double? | Rating assigned by the user |
-| review | String? | Personal review written by the user |
-| hoursPlayed | Double | Number of hours played |
+| personalRating | Double? | Reserved for personal ratings |
+| review | String? | Reserved for personal reviews |
+| hoursPlayed | Double | Reserved for tracking hours played |
 | dateAdded | Date | Date the game was added to the library |
+
+The original SwiftData SavedGame model was implemented during Sprint 2 and retired during Sprint 3. It is preserved in the repository as a legacy model but is no longer used by the application.Date the game was added to the library |
 
 #### Genre
 
@@ -179,50 +214,122 @@ GameVault is a mobile application designed to help gamers discover, organize, an
 |----------|------|-------------|
 | id | Int | Unique platform identifier |
 | name | String | Name of the gaming platform |
+### Firebase Firestore Database
+
+GameVault uses Firebase Firestore to store each user's personal gaming library.
+
+**Database Structure**
+
+- users
+  - {userID}
+    - games
+      - {gameID}
+        - Game information
+        - Playing status
+        - Date added
+
+Each user's library is associated with their unique Firebase Authentication UID. Firestore security rules restrict users to reading and modifying their own gaming library.
+
+Real-time snapshot listeners keep the application synchronized with Firestore whenever a game is added, removed, or updated.
+
 
 ### Networking
 
-GameVault will utilize the RAWG Video Games Database API to retrieve video game information and SwiftData to store the user's personal gaming library.
+GameVault uses the RAWG Video Games Database API for game information, Firebase Authentication for account management, Firebase Firestore for cloud persistence, and the FAU Trussed AI gateway for AI-powered game summaries.
+
+#### RAWG API
 
 API Documentation: https://rawg.io/apidocs
 
 Base URL: https://api.rawg.io/api
 
-#### Discover Screen
+**Discover Screen**
 
 - [GET] /games - Retrieve a list of video games.
-- [GET] /games?ordering=-added - Retrieve popular games based on library additions.
-- [GET] /games?ordering=-released - Retrieve games ordered by release date.
+- [GET] /games?ordering=-added - Retrieve popular games.
+- [GET] /games?ordering=-released - Retrieve recently released games with a date range.
 
-#### Search Screen
+**Search Screen**
 
 - [GET] /games?search={query} - Search for video games by title.
-- [GET] /genres - Retrieve available game genres.
-- [GET] /platforms - Retrieve available gaming platforms.
 
-#### Game Details Screen
+**Game Details Screen**
 
 - [GET] /games/{id} - Retrieve detailed information about a specific game.
-- [GET] /games/{id}/screenshots - Retrieve screenshots of a specific game.
 
-#### My Vault Screen
+#### Firebase Authentication
 
-- Retrieve saved games using SwiftData.
-- Add games to the local database.
-- Remove games from the local database.
+- Create user accounts.
+- Authenticate users using email and password.
+- Maintain authentication sessions across application launches.
+- Sign users out.
+
+#### Firebase Firestore
+
+- Retrieve the authenticated user's gaming library.
+- Add games to the user's library.
+- Remove games from the user's library.
 - Update a game's playing status.
-- Update personal ratings, reviews, and hours played.
-- Filter saved games by playing status.
+- Synchronize library changes using real-time snapshot listeners.
+- Maintain separate gaming libraries for each user.
+
+#### FAU Trussed AI Gateway
+
+Endpoint: https://trussed.eng.fau.edu/provider/generic/chat/completions
+
+- Generate AI-powered summaries using game information retrieved from RAWG.
+- Support FAU LLM, ChatGPT, and Gemini.
+- Allow users to select their preferred AI provider.
+
+#### Image Caching
+
+- Cache previously downloaded game images.
+- Dynamically load and upgrade image quality.
+- Reduce repeated image requests and improve loading performance.
 
 #### Technologies
 
-- Swift and SwiftUI
+- Swift
+- SwiftUI
+- Xcode
+- MVVM architecture
+- URLSession
+- Codable
 - RAWG Video Games Database API
-- URLSession for network requests
-- Codable for JSON decoding
-- SwiftData for persistent local storage
+- Firebase Authentication
+- Firebase Firestore
 - FAU Trussed AI Gateway
-- FAU LLM, ChatGPT, and Gemini for AI-powered features
+- Swift Concurrency (async/await)
+- Adaptive image caching
+- Git and GitHub
+
+### Project Configuration
+
+GameVault requires API credentials and Firebase configuration files to run.
+
+The following files must be configured locally:
+
+- GameVault/GameVault/GoogleService-Info.plist
+- GameVault/GameVault/Secrets.plist
+
+Secrets.plist contains the following configuration keys:
+
+- RAWG_API_KEY
+- FAULLM_API_KEY
+- CHATGPT_API_KEY
+- GEMINI_API_KEY
+
+To configure the application:
+
+1. Open the GameVault Xcode project.
+2. Register the application with Firebase using its bundle identifier.
+3. Enable Email/Password authentication.
+4. Configure Cloud Firestore and user-specific security rules.
+5. Add GoogleService-Info.plist to the application target.
+6. Create Secrets.plist with the required API credentials and include it in the application target.
+7. Build and run the application.
+
+Credential files are excluded from Git tracking through .gitignore.
 
 ## Sprint Planning
 
@@ -258,18 +365,54 @@ Base URL: https://api.rawg.io/api
 
 ### Sprint 3 - Final Development
 
-- [ ] Implement Firebase Authentication
-- [ ] Implement login and signup screens
-- [ ] Implement Firebase Firestore for cloud data persistence
-- [ ] Create splash/intro screen
-- [ ] Implement personalized AI game recommendations
-- [ ] Implement personal game ratings and reviews
-- [ ] Implement personal gaming statistics
-- [ ] Improve UI and styling
-- [ ] Perform application testing
-- [ ] Fix bugs
-- [ ] Finalize documentation
-- [ ] Record final project presentation
+- [x] Implement random backlog game selection.
+- [x] Implement adaptive image loading and caching.
+- [x] Implement Firebase Authentication.
+- [x] Implement login and signup interface.
+- [x] Implement logout functionality.
+- [x] Implement Firebase Firestore persistence.
+- [x] Implement user-specific gaming libraries.
+- [x] Configure Firestore security rules.
+- [x] Retire SwiftData while preserving the legacy model.
+- [x] Implement native launch screen.
+- [x] Implement custom splash screen with developer name and Z number.
+- [x] Preload RAWG data during application startup.
+- [x] Improve UI and styling.
+- [x] Perform application testing.
+- [x] Fix bugs.
+- [ ] Complete final security verification.
+- [ ] Finalize documentation.
+- [ ] Record final video presentation.
+
+
+## Final Project Requirements
+
+### Required Functions
+
+- [x] Login and Signup using Firebase Authentication
+- [x] External API integration using RAWG
+- [x] Backend data persistence using Firebase Firestore
+- [x] AI integration using the FAU Trussed AI gateway
+
+### Required Screens
+
+- [x] Splash / Intro Screen with developer name and Z number
+- [x] Login / Signup Screen
+- [x] Discover Screen
+- [x] Search Screen
+- [x] Game Details Screen
+- [x] My Vault Screen
+
+### Documentation and Presentation
+
+- [ ] Completed README with final video presentation link
+- [ ] Final video presentation demonstrating the application, backend, AI integration, code walkthrough, and lessons learned
+
+### Extra Credit
+
+- [ ] Maps and Location
+- [ ] Camera Integration
+- [ ] TestFlight Deployment
 
 ## Video Walkthroughs
 
@@ -296,13 +439,24 @@ progressive image loading, and network-aware image quality.
 
 <img src="Sprint2Walkthrough.gif" width="300">
 
-## Demo Day Preparation
+## ### Unit 10 - Final Project Presentation
 
-### Product Demo Video
+The final presentation demonstrates the completed GameVault application, including:
 
-The following video demonstrates GameVault's core functionality,
-including game discovery, search, detailed game information,
-AI-powered summaries, personal library management, game status
-filtering, and random backlog selection.
+- Native launch screen and custom splash screen
+- Firebase Authentication
+- RAWG API integration
+- Game discovery and search
+- Game details and AI-powered summaries
+- Firebase Firestore persistence
+- User-specific gaming libraries
+- Game status management
+- Random backlog game selection
+- Adaptive image caching
+- Code walkthrough
+- Lessons learned throughout development
 
+**Final Video Presentation:**
+[Watch the Final GameVault Presentation](REPLACE_WITH_YOUTUBE_URL)
+[Watch the Final GameVault Presentation](REPLACE_WITH_YOUTUBE_URL)
 
