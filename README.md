@@ -380,9 +380,9 @@ Credential files are excluded from Git tracking through .gitignore.
 - [x] Improve UI and styling.
 - [x] Perform application testing.
 - [x] Fix bugs.
-- [ ] Complete final security verification.
-- [ ] Finalize documentation.
-- [ ] Record final video presentation.
+- [x] Complete final security verification.
+- [x] Finalize documentation.
+- [x] Record final video presentation.
 
 
 ## Final Project Requirements
@@ -416,51 +416,28 @@ Credential files are excluded from Git tracking through .gitignore.
 
 ## Video Walkthroughs
 
-## Final Project Presentation - Unit 10
+### Final Project Presentation - Unit 10
 
-The final presentation demonstrates the completed GameVault application,
-including Firebase Authentication, Firebase Firestore, RAWG API integration,
-AI-powered game summaries, personal library management, and the application
-architecture.
+The final presentation demonstrates the completed GameVault application, including Firebase Authentication, Firebase Firestore, RAWG API integration, AI-powered game summaries, personal library management, and the application architecture.
 
 
 
 ### Sprint 1
 
-Implemented the initial application structure, tab navigation,
-RAWG API integration, and Discover screen. Users can browse
-featured, popular, and recently released video games.
+Implemented the initial application structure, tab navigation, RAWG API integration, and Discover screen. Users can browse featured, popular, and recently released video games.
 
 <img src="Sprint1Walkthrough.gif" width="300">
 
 ### Sprint 2
 
-Implemented game search, detailed game information, SwiftData
-persistence, personal gaming library, and game status management.
+Implemented game search, detailed game information, SwiftData persistence, personal gaming library, and game status management.
 
-Users can add and remove games from their personal library,
-update game statuses, filter their library, and randomly select
-a game from their backlog.
+Users can add and remove games from their personal library, update game statuses, filter their library, and randomly select a game from their backlog.
 
-Additional features include AI-powered game summaries using
-FAU LLM, ChatGPT, and Gemini, as well as image caching,
-progressive image loading, and network-aware image quality.
+Additional features include AI-powered game summaries using FAU LLM, ChatGPT, and Gemini, as well as image caching, progressive image loading, and network-aware image quality.
 
 <img src="Sprint2Walkthrough.gif" width="300">
 
-## ### Unit 10 - Final Project Presentation
+### Previous Demo Day Presentation
 
-The final presentation demonstrates the completed GameVault application, including:
 
-- Native launch screen and custom splash screen
-- Firebase Authentication
-- RAWG API integration
-- Game discovery and search
-- Game details and AI-powered summaries
-- Firebase Firestore persistence
-- User-specific gaming libraries
-- Game status management
-- Random backlog game selection
-- Adaptive image caching
-- Code walkthrough
-- Lessons learned throughout development
