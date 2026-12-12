@@ -17,6 +17,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "BD63E05D30C218840073CD94"
                BuildableName = "GameVault.app"
+               BlueprintName = "GameVault"
                ReferencedContainer = "container:GameVault.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -46,6 +47,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "BD63E05D30C218840073CD94"
             BuildableName = "GameVault.app"
+            BlueprintName = "GameVault"
             ReferencedContainer = "container:GameVault.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -62,6 +64,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "BD63E05D30C218840073CD94"
             BuildableName = "GameVault.app"
+            BlueprintName = "GameVault"
             ReferencedContainer = "container:GameVault.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

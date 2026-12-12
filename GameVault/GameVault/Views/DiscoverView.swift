@@ -8,8 +8,8 @@
 import SwiftUI
 
 struct DiscoverView: View {
-    @StateObject private var viewModel = DiscoverViewModel()
-
+    @EnvironmentObject private var viewModel: DiscoverViewModel
+    
     private let columns = [
         GridItem(.flexible(), spacing: 12),
         GridItem(.flexible(), spacing: 12)
@@ -97,7 +97,7 @@ struct DiscoverView: View {
                 Color(red: 0.06, green: 0.08, blue: 0.12)
             )
             .task {
-                if viewModel.games.isEmpty {
+                if viewModel.games.isEmpty && viewModel.errorMessage == nil {
                     await viewModel.fetchGames()
                 }
             }
@@ -205,4 +205,6 @@ struct DiscoverView: View {
 
 #Preview {
     DiscoverView()
+        .environmentObject(DiscoverViewModel())
+
 }

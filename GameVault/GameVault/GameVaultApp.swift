@@ -27,13 +27,31 @@ struct GameVaultApp: App {
 
     @StateObject private var authService = AuthService()
     @StateObject private var firestoreService = FirestoreService()
+    @State private var showSplash = true
+    @StateObject private var discoverViewModel = DiscoverViewModel()
 
     var body: some Scene {
         WindowGroup {
             Group {
-                if authService.isLoading {
-                    ProgressView()
-                        .tint(.purple)
+                if showSplash || authService.isLoading {
+                    SplashView()
+                        .task {
+                            async let preload: Void = discoverViewModel.fetchGames()
+
+                            do {
+                                try await Task.sleep(for: .seconds(3))
+
+                                await preload
+
+                                guard !Task.isCancelled else { return }
+
+                                withAnimation(.easeInOut(duration: 0.4)) {
+                                    showSplash = false
+                                }
+                            } catch {
+                                // Task was cancelled
+                            }
+                        }
                 } else if let user = authService.user {
                     ContentView()
                         .id(user.uid)
@@ -43,9 +61,11 @@ struct GameVaultApp: App {
             }
             .environmentObject(authService)
             .environmentObject(firestoreService)
+            .environmentObject(discoverViewModel)
             .preferredColorScheme(.dark)
             .task {
                 authService.startListening()
+
             }
             .onChange(of: authService.user?.uid, initial: true) { _, userID in
                 if let userID {
