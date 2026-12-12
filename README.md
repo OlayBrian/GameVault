@@ -199,7 +199,7 @@ The goal of GameVault is to provide gamers with a centralized and user-friendly 
 | hoursPlayed | Double | Reserved for tracking hours played |
 | dateAdded | Date | Date the game was added to the library |
 
-The original SwiftData SavedGame model was implemented during Sprint 2 and retired during Sprint 3. It is preserved in the repository as a legacy model but is no longer used by the application.Date the game was added to the library |
+The original SwiftData SavedGame model was implemented during Sprint 2 and retired during Sprint 3. It is preserved in the repository as a legacy model but is no longer used by the application.
 
 #### Genre
 
@@ -405,8 +405,8 @@ Credential files are excluded from Git tracking through .gitignore.
 
 ### Documentation and Presentation
 
-- [ ] Completed README with final video presentation link
-- [ ] Final video presentation demonstrating the application, backend, AI integration, code walkthrough, and lessons learned
+- [x] Completed README with final video presentation link
+- [x] Final video presentation demonstrating the application, backend, AI integration, code walkthrough, and lessons learned
 
 ### Extra Credit
 
@@ -415,6 +415,15 @@ Credential files are excluded from Git tracking through .gitignore.
 - [ ] TestFlight Deployment
 
 ## Video Walkthroughs
+
+## Final Project Presentation - Unit 10
+
+The final presentation demonstrates the completed GameVault application,
+including Firebase Authentication, Firebase Firestore, RAWG API integration,
+AI-powered game summaries, personal library management, and the application
+architecture.
+
+
 
 ### Sprint 1
 
